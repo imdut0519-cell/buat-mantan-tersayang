@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Jackpot - Untuk Alliza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-top: #fdf5f2;
+      --bg-bottom: #f7eae5;
+      --machine-pink: #f8c6d0;
+      --machine-border: #1e1819;
+      --panel-dark: #4f1d29;
+      --reel-gold: #d5a382;
+      --btn-top: #dd6f84;
+      --btn-bottom: #b94b61;
+      --btn-shadow: #7a2939;
+      --text-main: #2a2122;
+      --text-muted: #9e8a87;
+      --accent-rose: #c9566e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top, #fff9f7 0%, var(--bg-top) 45%, var(--bg-bottom) 100%);
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 60px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    /* Header */
+    .to-label {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #4a3f40;
+      letter-spacing: 0.2px;
+    }
+
+    .big-title {
+      display: flex;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 3px;
+      margin-top: -10px;
+    }
+
+    .big-title span {
+      color: rgba(42, 33, 34, 0.14);
+      transition: color 0.35s ease, transform 0.35s ease;
+    }
+
+    .big-title span.lit {
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    /* Slot Machine */
+    .machine-wrap {
+      position: relative;
+      width: 100%;
+      padding-right: 18px;
+    }
+
+    .machine {
+      position: relative;
+      background: linear-gradient(180deg, #fbd1d9 0%, var(--machine-pink) 100%);
+      border: 2.5px solid var(--machine-border);
+      border-radius: 34px;
+      padding: 20px 18px 24px;
+      box-shadow: 0 18px 36px rgba(105, 58, 68, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .leds {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff2f4;
+      border: 1px solid #8a5e66;
+      opacity: 0.7;
+      transition: background 0.2s, opacity 0.2s, box-shadow 0.2s;
+    }
+
+    .led.on {
+      background: #ffdf8a;
+      opacity: 1;
+      box-shadow: 0 0 8px rgba(255, 200, 90, 0.9);
+    }
+
+    .badge {
+      background: #fffdf9;
+      border: 1.5px solid #c99d7c;
+      border-radius: 999px;
+      padding: 6px 22px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      font-weight: 600;
+      color: #5b3b2f;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Reels */
+    .reel-frame {
+      width: 100%;
+      background: var(--panel-dark);
+      border-radius: 18px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .reel {
+      background: linear-gradient(180deg, #f3e9e4 0%, #ffffff 28%, #ffffff 72%, #f3e9e4 100%);
+      border: 2.5px solid var(--reel-gold);
+      border-radius: 12px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .reel-char {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 56px;
+      color: var(--text-main);
+      user-select: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .reel.spinning .reel-char {
+      filter: blur(4px);
+      animation: reelSpin 0.12s linear infinite;
+    }
+
+    @keyframes reelSpin {
+      0% { transform: translateY(-28px); opacity: 0.4; }
+      50% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(28px); opacity: 0.4; }
+    }
+
+    /* Controls row */
+    .controls {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .rivet {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff5f7;
+      border: 2px solid var(--machine-border);
+      flex-shrink: 0;
+    }
+
+    .spin-btn {
+      flex: 1;
+      border: 2px solid var(--machine-border);
+      border-radius: 999px;
+      padding: 15px 20px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bottom) 100%);
+      box-shadow: 0 5px 0 var(--btn-shadow), 0 10px 18px rgba(122, 41, 57, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+
+    .spin-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--btn-shadow);
+    }
+
+    .spin-btn:disabled {
+      cursor: default;
+      opacity: 0.95;
+    }
+
+    /* Lever */
+    .lever {
+      position: absolute;
+      right: 0;
+      top: 108px;
+      width: 24px;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .lever-ball {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff9eb0, #d45973);
+      border: 2px solid var(--machine-border);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+
+    .lever-stick {
+      width: 5px;
+      height: 76px;
+      background: #e6bfc7;
+      border-left: 1.5px solid var(--machine-border);
+      border-right: 1.5px solid var(--machine-border);
+      margin-top: -2px;
+      transform-origin: bottom center;
+      transition: transform 0.25s ease;
+    }
+
+    .lever.pulled .lever-ball {
+      transform: translateY(58px);
+    }
+
+    .lever.pulled .lever-stick {
+      transform: scaleY(0.25);
+    }
+
+    /* Reveal Sections */
+    .reveal-sections {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.7s ease, transform 0.7s ease, max-height 0.9s ease;
+    }
+
+    .reveal-sections.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      max-height: 1600px;
+    }
+
+    /* Polaroid */
+    .polaroid {
+      background: #ffffff;
+      padding: 14px 14px 18px;
+      border-radius: 4px;
+      box-shadow: 0 12px 28px rgba(74, 48, 52, 0.12);
+      border: 1px solid #f0e6e4;
+      text-align: center;
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      object-fit: cover;
+      display: block;
+      background: #e9dedc;
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #554849;
+    }
+
+    /* Message Card */
+    .card {
+      background: rgba(255, 253, 252, 0.92);
+      border: 1px solid #ebdcd8;
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 10px 26px rgba(74, 48, 52, 0.08);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #a9928d;
+      text-transform: uppercase;
+    }
+
+    .card-header::before,
+    .card-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e9dbd7;
+    }
+
+    .message-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 18.5px;
+      line-height: 1.68;
+      color: #3a3031;
+    }
+
+    .signature {
+      margin-top: 22px;
+      text-align: right;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: #a9928d;
+      text-transform: uppercase;
+    }
+
+    .signature span {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--accent-rose);
+      margin-left: 6px;
+    }
+
+    /* Question Card */
+    .question-card {
+      text-align: center;
+      min-height: 195px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .question-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 23px;
+      color: #2f2526;
+      margin-bottom: 20px;
+    }
+
+    .choice-area {
+      position: relative;
+      width: 100%;
+      height: 104px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-yes {
+      border: 2px solid var(--machine-border);
+      border-radius: 999px;
+      padding: 12px 46px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: #fff;
+      background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bottom) 100%);
+      box-shadow: 0 4px 0 var(--btn-shadow);
+      cursor: pointer;
+      z-index: 2;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-yes:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--btn-shadow);
+    }
+
+    .btn-no {
+      border: 1.5px solid #dfd3d0;
+      border-radius: 999px;
+      padding: 9px 26px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #8f7e7b;
+      background: #ffffff;
+      cursor: pointer;
+      transition: left 0.2s ease, top 0.2s ease, transform 0.15s ease;
+    }
+
+    .accepted-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .accepted-box.show {
+      display: flex;
+    }
+
+    .accepted-heart {
+      font-size: 24px;
+      color: #1e1819;
+    }
+
+    .accepted-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--accent-rose);
+    }
+
+    .accepted-date {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #a9928d;
+      text-transform: uppercase;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <p class="to-label">untuk Alliza</p>
+
+    <h1 class="big-title" id="bigTitle">
+      <span>I</span>
+      <span>L</span>
+      <span>O</span>
+      <span>V</span>
+      <span>E</span>
+      <span>U</span>
+    </h1>
+
+    <section class="machine-wrap">
+      <div class="machine">
+        <div class="leds" id="leds">
+          <div class="led"></div><div class="led"></div><div class="led"></div>
+          <div class="led"></div><div class="led"></div><div class="led"></div>
+          <div class="led"></div><div class="led"></div><div class="led"></div>
+          <div class="led"></div>
+        </div>
+
+        <div class="badge">love jackpot</div>
+
+        <div class="reel-frame">
+          <div class="reel" id="reel0"><div class="reel-char">I</div></div>
+          <div class="reel" id="reel1"><div class="reel-char">I</div></div>
+          <div class="reel" id="reel2"><div class="reel-char">I</div></div>
+        </div>
+
+        <div class="controls">
+          <div class="rivet"></div>
+          <button class="spin-btn" id="spinBtn">PUTAR</button>
+          <div class="rivet"></div>
+        </div>
+      </div>
+
+      <div class="lever" id="lever">
+        <div class="lever-ball"></div>
+        <div class="lever-stick"></div>
+      </div>
+    </section>
+
+    <section class="reveal-sections" id="revealSections">
+      <figure class="polaroid">
+        <img
+          src="img/img1.jpeg"
+          alt="kita"
+        />
+        <figcaption class="polaroid-caption">kita ♥</figcaption>
+      </figure>
+
+      <article class="card">
+        <div class="card-header">Pesan Untukmu</div>
+        <p class="message-text">
+          Jujur, makin ke sini aku makin sadar kalau hadirnya kamu selalu bikin
+          hariku jauh lebih seru. Aku suka cara kita ngobrol, ketawa bareng, dan
+          semua momen yang udah kita lewati. Aku mau jujur sama perasaan aku
+          sendiri: aku suka sama kamu. Mau enggak kita jalanin ini lebih dari
+          sekadar teman?
+        </p>
+        <div class="signature">DARI <span>Mantan Tercinta</span></div>
+      </article>
+
+      <section class="card question-card">
+        <h2 class="question-title">Jadi pacar aku, ya?</h2>
+
+        <div class="choice-area" id="choiceArea">
+          <button class="btn-yes" id="btnYes">MAU</button>
+          <button class="btn-no" id="btnNo">GAK</button>
+        </div>
+
+        <div class="accepted-box" id="acceptedBox">
+          <div class="accepted-heart">♥</div>
+          <p class="accepted-text">Yeay, resmi jadi punya aku ♥</p>
+          <span class="accepted-date">SEJAK HARI INI</span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const spinBtn = document.getElementById('spinBtn');
+    const lever = document.getElementById('lever');
+    const reels = [
+      document.getElementById('reel0'),
+      document.getElementById('reel1'),
+      document.getElementById('reel2'),
+    ];
+    const titleLetters = document.querySelectorAll('#bigTitle span');
+    const leds = document.querySelectorAll('#leds .led');
+    const revealSections = document.getElementById('revealSections');
+
+    const btnYes = document.getElementById('btnYes');
+    const btnNo = document.getElementById('btnNo');
+    const choiceArea = document.getElementById('choiceArea');
+    const acceptedBox = document.getElementById('acceptedBox');
+
+    const noTexts = ['NGGAK AH', 'COBA LAGI', 'YAKIN?', 'EITS GAK BISA', 'MAU AJA YA'];
+    let noCount = 0;
+    let ledTimer = null;
+
+    function setReelChars(chars) {
+      reels.forEach((reel, i) => {
+        reel.querySelector('.reel-char').textContent = chars[i];
+      });
+    }
+
+    function startLeds() {
+      let idx = 0;
+      ledTimer = setInterval(() => {
+        leds.forEach((led, i) => led.classList.toggle('on', i === idx));
+        idx = (idx + 1) % leds.length;
+      }, 90);
+    }
+
+    function stopLeds(allOn = false) {
+      clearInterval(ledTimer);
+      leds.forEach((led) => led.classList.toggle('on', allOn));
+    }
+
+    function delay(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    async function runSlot() {
+      spinBtn.disabled = true;
+      spinBtn.textContent = '• • •';
+      titleLetters.forEach((el) => el.classList.remove('lit'));
+      revealSections.classList.remove('show');
+
+      // Tarik tuas
+      lever.classList.add('pulled');
+      setTimeout(() => lever.classList.remove('pulled'), 320);
+
+      startLeds();
+      reels.forEach((r) => r.classList.add('spinning'));
+      await delay(950);
+
+      // Berhenti di "I L O"
+      reels.forEach((r) => r.classList.remove('spinning'));
+      setReelChars(['I', 'L', 'O']);
+      [0, 1, 2].forEach((i) => titleLetters[i].classList.add('lit'));
+      await delay(900);
+
+      // Spin lagi
+      reels.forEach((r) => r.classList.add('spinning'));
+      await delay(750);
+
+      // Berhenti di "V E U"
+      reels.forEach((r) => r.classList.remove('spinning'));
+      setReelChars(['V', 'E', 'U']);
+      [3, 4, 5].forEach((i) => titleLetters[i].classList.add('lit'));
+
+      stopLeds(true);
+      spinBtn.textContent = 'ULANGI';
+      spinBtn.disabled = false;
+
+      // Munculkan foto, pesan, dan pertanyaan
+      revealSections.classList.add('show');
+    }
+
+    spinBtn.addEventListener('click', runSlot);
+
+    // Tombol "GAK" kabur saat disentuh/diklik
+    function moveNoButton() {
+      btnNo.style.position = 'absolute';
+      const maxX = Math.max(0, choiceArea.clientWidth - btnNo.offsetWidth);
+      const maxY = Math.max(0, choiceArea.clientHeight - btnNo.offsetHeight);
+      const randX = Math.floor(Math.random() * maxX);
+      const randY = Math.floor(Math.random() * maxY);
+      btnNo.style.left = randX + 'px';
+      btnNo.style.top = randY + 'px';
+      btnNo.textContent = noTexts[noCount % noTexts.length];
+      noCount++;
+    }
+
+    btnNo.addEventListener('mouseenter', moveNoButton);
+    btnNo.addEventListener('click', moveNoButton);
+
+    // Tombol "MAU"
+    btnYes.addEventListener('click', () => {
+      choiceArea.style.display = 'none';
+      acceptedBox.classList.add('show');
+    });
+  </script>
+</body>
+</html>
